@@ -84,7 +84,7 @@ toolbar button.
 | | |
 |---|---|
 | **API key** | OpenRouter. Stored in `storage.local`, this browser only. |
-| **Model** | Default `qwen/qwen3-30b-a3b-instruct` — fast, cheap, good at languages. `moonshotai/kimi-k2.6` is noticeably better at *voice* (slang, period diction, character) if you are paying for the joke. **Do not use a reasoning model** — see below. |
+| **Model** | Default `qwen/qwen3.7-flash` — fast, cheap, and holds a voice well. It is a *thinking* model, and works here only because Babelfish disables reasoning (see below); `qwen/qwen3-30b-a3b-instruct` is the safe fallback with nothing to disable. `moonshotai/kimi-k2.6` is noticeably better at *voice* — slang, period diction, character — if you are paying for the joke. |
 | **Chaos** | Temperature. 0.7 default. Push it up for the funny prompts, down for straight translation. |
 | **Keep translating** | MutationObserver mode, for pages that load as you scroll. |
 | **Include code blocks** | Off by default, because mangled code is not funny. |
@@ -165,8 +165,19 @@ completion_tokens seen: 1502          <- the cap, every single time
 
 Babelfish now sends `reasoning: {enabled: false}`, and treats an empty reply as a model
 problem rather than a size problem — it does **not** shrink the batch (that multiplies the
-cost) and stops the run after four in a row with an explanation. Not every provider
-honours the switch, so prefer a plain instruct model.
+cost) and stops the run after four in a row with an explanation.
+
+That switch is what makes the default usable. The same model, same page, with reasoning
+off:
+
+```
+116x  qwen/qwen3.7-flash finish=stop got=30/30
+RUN "Werner Herzog narrating a documentary…" done=263/263 failed=0 tokens=11779
+RUN "Gen Alpha internet brainrot language…"  done=1073/1073 failed=0 tokens=33453
+```
+
+Not every provider honours the switch. If a model returns nothing at all, that is why —
+move to a plain `instruct` model, which has no reasoning to leave on.
 
 The `http://localhost:8816/*` host permission exists only for this. Drop it from the
 manifest before distributing the extension anywhere.

@@ -43,16 +43,17 @@
       <span class="cap">Model</span>
       <input id="model" list="models" spellcheck="false">
       <datalist id="models">
-        <option value="qwen/qwen3-30b-a3b-instruct">fast + cheap, good at languages</option>
+        <option value="qwen/qwen3.7-flash">default — fast, cheap, holds a voice</option>
+        <option value="qwen/qwen3-30b-a3b-instruct">no reasoning to disable</option>
         <option value="google/gemma-4-26b-a4b-it">fastest</option>
         <option value="moonshotai/kimi-k2.6">best at voice + slang</option>
         <option value="deepseek/deepseek-v3.2">stronger, still cheap</option>
         <option value="qwen/qwen3-235b-a22b-2507">heavy</option>
       </datalist>
     </label>
-    <div class="hint">Avoid reasoning models (<code>-thinking</code>, <code>-flash</code>, <code>o</code>-series).
-      They spend the whole token budget thinking and return nothing. Babelfish asks for
-      reasoning off, but not every provider honours it.</div>
+    <div class="hint">Babelfish asks every model to skip reasoning, which is what makes the
+      thinking ones usable. If one returns nothing at all, its provider ignored that —
+      switch to a plain <code>instruct</code> model.</div>
 
     <label class="field">
       <span class="cap">Chaos <output id="tempOut">0.7</output></span>

@@ -9,7 +9,7 @@
 <script>
 // Minimal stand-in for the extension APIs so popup.html can be looked at in a
 // normal tab. Loads the real popup markup and the real popup.js — no copies.
-const store = { model: 'qwen/qwen3-30b-a3b-instruct', temperature: 0.7, recents: ['Simplified Chinese', 'pirate, but corporate'] };
+const store = { model: 'qwen/qwen3.7-flash', temperature: 0.7, recents: ['Simplified Chinese', 'pirate, but corporate'] };
 window.browser = {
   storage: { local: {
     async get(keys) {

@@ -2,6 +2,8 @@
 
 const B = globalThis.browser ?? globalThis.chrome;
 
+const DEFAULT_MODEL = 'qwen/qwen3.7-flash';
+
 const PRESETS = [
   ['Chinese', 'Simplified Chinese'],
   ['Gangster', '1930s classical gangster slang — Chicago wiseguy patter, "see?"'],
@@ -58,7 +60,7 @@ async function init() {
     'apiKey', 'model', 'temperature', 'lastPrompt', 'recents', 'live', 'code', 'debug',
   ]);
   ui.key.value = cfg.apiKey || '';
-  ui.model.value = cfg.model || 'qwen/qwen3-30b-a3b-instruct';
+  ui.model.value = cfg.model || DEFAULT_MODEL;
   ui.temp.value = typeof cfg.temperature === 'number' ? cfg.temperature : 0.7;
   ui.tempOut.textContent = ui.temp.value;
   ui.prompt.value = cfg.lastPrompt || '';
@@ -193,7 +195,7 @@ ui.prompt.addEventListener('keydown', (e) => {
 async function saveSettings() {
   await B.storage.local.set({
     apiKey: ui.key.value.trim(),
-    model: ui.model.value.trim() || 'qwen/qwen3-30b-a3b-instruct',
+    model: ui.model.value.trim() || DEFAULT_MODEL,
     temperature: Number(ui.temp.value),
     live: ui.live.checked,
     code: ui.code.checked,

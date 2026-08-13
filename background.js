@@ -10,7 +10,12 @@
 const B = globalThis.browser ?? globalThis.chrome;
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-const DEFAULT_MODEL = 'qwen/qwen3-30b-a3b-instruct';
+/*
+ * A hybrid thinking model, and usable here only because the request below sets
+ * `reasoning: {enabled: false}`. With reasoning on it spends the whole token
+ * budget deliberating and returns empty content. Keep the two together.
+ */
+const DEFAULT_MODEL = 'qwen/qwen3.7-flash';
 
 /*
  * Opt-in local debug sink. Firefox's extension console cannot be read from
