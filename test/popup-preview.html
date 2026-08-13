@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babelfish popup preview</title>
+<link rel="stylesheet" href="../popup.css">
+</head>
+<body>
+<script>
+// Minimal stand-in for the extension APIs so popup.html can be looked at in a
+// normal tab. Loads the real popup markup and the real popup.js — no copies.
+const store = { model: 'qwen/qwen3-30b-a3b-instruct', temperature: 0.7, recents: ['Simplified Chinese', 'pirate, but corporate'] };
+window.browser = {
+  storage: { local: {
+    async get(keys) {
+      const k = Array.isArray(keys) ? keys : [keys];
+      return Object.fromEntries(k.filter((n) => n in store).map((n) => [n, store[n]]));
+    },
+    async set(obj) { Object.assign(store, obj); },
+  } },
+  tabs: {
+    async query() { return [{ id: 1, url: 'https://acme.test/pricing' }]; },
+    async sendMessage() { throw new Error('Receiving end does not exist.'); },
+  },
+  scripting: { async executeScript() {} },
+  runtime: { onMessage: { addListener() {} } },
+};
+
+(async () => {
+  const html = await (await fetch('../popup.html')).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  document.body.innerHTML = doc.body.innerHTML;   // the inline <script src> stays inert
+  const s = document.createElement('script');
+  s.src = '../popup.js';
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

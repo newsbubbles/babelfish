@@ -1,0 +1,5 @@
+debug.log.jsonl
+*.xpi
+web-ext-artifacts/
+__pycache__/
+*.pyc

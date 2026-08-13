@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Babelfish",
+  "version": "0.1.0",
+  "description": "Rewrite every word on a page into anything you can describe. Chinese. 1930s gangster slang. Street Spanish from Medellin.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "babelfish@peakdev.space",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "http://localhost:8816/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "Babelfish",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/fish.svg",
+      "96": "icons/fish.svg"
+    }
+  },
+  "icons": {
+    "48": "icons/fish.svg",
+    "96": "icons/fish.svg"
+  }
+}

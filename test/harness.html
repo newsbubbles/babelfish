@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babelfish test page</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #fff; color: #111; }
+  header { background: #0f172a; color: #fff; padding: 14px 20px; display: flex; gap: 18px; align-items: center; }
+  nav a { color: #cbd5e1; margin-right: 14px; text-decoration: none; }
+  main { padding: 20px; max-width: 640px; }
+  pre { background: #f1f5f9; padding: 10px; border-radius: 6px; overflow: auto; }
+  .hidden-menu { display: none; }
+  #results { font: 12px ui-monospace, Consolas, monospace; white-space: pre; padding: 16px 20px; background: #0b1020; color: #cbd5e1; }
+  .pass { color: #4ade80; }
+  .fail { color: #f87171; }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>Acme Corporation</strong>
+  <nav>
+    <a href="/products" title="See our products">Products</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/about">About us</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Everything you need to ship faster</h1>
+  <p id="para">
+      Our platform helps teams move quickly without breaking things.
+      Join thousands of companies already building with us.
+  </p>
+
+  <p>Contact <a href="mailto:sales@acme.test">sales@acme.test</a> or visit https://acme.test/docs for details.</p>
+
+  <form>
+    <input id="email" type="email" placeholder="Enter your work email" aria-label="Work email address">
+    <input id="submit" type="submit" value="Get started">
+  </form>
+
+  <p><img id="shot" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="A screenshot of the dashboard" width="1" height="1"></p>
+
+  <p class="repeat">Buy now</p>
+  <p class="repeat">Buy now</p>
+  <p class="repeat">Buy now</p>
+
+  <pre id="code"><code>const total = items.reduce(sum, 0);</code></pre>
+
+  <p id="brand" translate="no">Acme Cloud Platform</p>
+
+  <div id="editable" contenteditable="true">Type your notes here</div>
+
+  <ul class="hidden-menu">
+    <li>Hidden dropdown entry</li>
+  </ul>
+
+  <select id="sel"><option>Choose a plan</option><option>Enterprise</option></select>
+
+  <div id="shadowhost"></div>
+</main>
+
+<div id="results" data-babelfish="results">running…</div>
+
+<!-- harness.js installs the mock browser API, then loads content.js itself -->
+<script src="harness.js"></script>
+</body>
+</html>
